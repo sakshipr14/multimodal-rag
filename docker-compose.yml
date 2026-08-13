@@ -1,0 +1,15 @@
+services:
+  rag-api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      RAG_DATA_DIR: /service/data
+    volumes:
+      - rag-data:/service/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+volumes:
+  rag-data:
